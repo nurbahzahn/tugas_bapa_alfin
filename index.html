@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Baca Cinta Buku</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td {
+    border: 1px solid #333;
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background: #542e1d;
+    color: white;
+}
+td {
+    background: #a17b7b;
+}
+a {
+    color: blue;
+    text-decoration: none;
+}
+input {
+    padding: 8px;
+    margin: 5px;
+}
+button {
+    padding: 8px 15px;
+    background: #542e1d;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📚 Baca Cinta Buku</h1>
+
+<h3>Tambah Koleksi</h3>
+<input type="text" id="judul" placeholder="Judul Buku">
+<input type="text" id="penulis" placeholder="Penulis">
+<input type="number" id="tahun" placeholder="Tahun">
+<input type="text" id="kategori" placeholder="Kategori">
+<button onclick="tambahData()">Tambah</button>
+
+<table>
+<thead>
+<tr>
+    <th>No</th>
+    <th>Cover</th>
+    <th>Judul</th>
+    <th>Penulis</th>
+    <th>Tahun</th>
+    <th>Kategori</th>
+</tr>
+</thead>
+
+<tbody id="dataBuku">
+<tr>
+    <td>1</td>
+    <td>-</td>
+    <td><a href="https://www.google.com/search?q=Gimana+kalau+Ternyata+Bukan+Dia+Orangnya" target="_blank">Gimana kalau Ternyata Bukan Dia Orangnya?</a></td>
+    <td>Ihza Mahendra</td>
+    <td>2024</td>
+    <td>Self Improvement</td>
+</tr>
+<tr>
+    <td>2</td>
+    <td>-</td>
+    <td><a href="https://www.google.com/search?q=Hope+It+Will+Be+Israkhansa" target="_blank">Hope It Will Be</a></td>
+    <td>Israkhansa</td>
+    <td>2019</td>
+    <td>Fiksi</td>
+</tr>
+<tr>
+    <td>3</td>
+    <td>-</td>
+    <td><a href="https://www.google.com/search?q=Tentang+Kamu+Tere+Liye" target="_blank">Tentang Kamu</a></td>
+    <td>Tere Liye</td>
+    <td>2016</td>
+    <td>Novel</td>
+</tr>
+<tr>
+    <td>4</td>
+    <td>-</td>
+    <td><a href="https://www.google.com/search?q=Yang+Katanya+Cemara+Vania+Winola" target="_blank">Yang Katanya Cemara</a></td>
+    <td>Vania Winola</td>
+    <td>2018</td>
+    <td>Remaja</td>
+</tr>
+<tr>
+    <td>5</td>
+    <td>-</td>
+    <td><a href="https://www.google.com/search?q=Hujan+Tere+Liye" target="_blank">Hujan</a></td>
+    <td>Tere Liye</td>
+    <td>2016</td>
+    <td>Novel</td>
+</tr>
+</tbody>
+</table>
+
+<script>
+function tambahData() {
+    let judul = document.getElementById("judul").value;
+    let penulis = document.getElementById("penulis").value;
+    let tahun = document.getElementById("tahun").value;
+    let kategori = document.getElementById("kategori").value;
+
+    if (judul === "" || penulis === "" || tahun === "" || kategori === "") {
+        alert("Isi semua data!");
+        return;
+    }
+
+    let tabel = document.getElementById("dataBuku");
+    let row = tabel.insertRow();
+    let no = tabel.rows.length;
+
+    let link = "https://www.google.com/search?q=" + judul.replace(/ /g, "+");
+
+    row.insertCell(0).innerHTML = no;
+    row.insertCell(1).innerHTML = "-";
+    row.insertCell(2).innerHTML = '<a href="' + link + '" target="_blank">' + judul + '</a>';
+    row.insertCell(3).innerHTML = penulis;
+    row.insertCell(4).innerHTML = tahun;
+    row.insertCell(5).innerHTML = kategori;
+
+    document.getElementById("judul").value = "";
+    document.getElementById("penulis").value = "";
+    document.getElementById("tahun").value = "";
+    document.getElementById("kategori").value = "";
+}
+</script>
+
+</body>
+</html>
